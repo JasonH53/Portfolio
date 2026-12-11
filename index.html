@@ -22,25 +22,19 @@
           <li>
             I am studying at the
             <a href="https://uwaterloo.ca">University of Waterloo</a>, majoring
-            in Computer Science
-          </li>
-          <li>
-            I also previously worked with Compilers and C++ at
-            <a href="https://www.nvidia.com/en-us/networking/">NVIDIA</a>,
-            <a href="https://www.hiascend.com/eng/cann">Huawei</a>
-          </li>
-          <li>
-            You can reach me at
-            <a href="mailto:jkhhon@uwaterloo.ca"
-              >jkhhon [at] uwaterloo [dot] ca</a
-            >
+            in Computer Science. I enjoy working on low level stuff and play
+            <a href="#gaming" data-open="gaming">video games</a> competitvely. I
+            was also fortunate enough to work with some very smart people to
+            publish
+            <a href="#publications" data-open="publications">research</a> in
+            diffusion models.
           </li>
         </ul>
       </header>
 
       <section>
-        <details>
-          <summary><h2>Gaming achievements</h2></summary>
+        <details id="gaming">
+          <summary><h2>Gaming Achievements</h2></summary>
           <ul>
             <li>
               Ran a <a href="https://hypixel.net">Minecraft</a> YouTube channel
@@ -68,7 +62,7 @@
       </section>
 
       <section>
-        <details>
+        <details id="publications">
           <summary><h2>Publications</h2></summary>
           <ul>
             <li>
@@ -122,5 +116,15 @@
         <p class="muted">Hong Kong, Toronto</p>
       </footer>
     </main>
+    <script>
+      document.querySelectorAll("a[data-open]").forEach((link) => {
+        link.addEventListener("click", (e) => {
+          e.preventDefault();
+          const target = document.getElementById(link.dataset.open);
+          target.open = true;
+          target.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      });
+    </script>
   </body>
 </html>
